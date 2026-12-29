@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07142a">
+  <title>Drop Call · Two-player fan arcade</title>
+  <link rel="icon" type="image/svg+xml" href="jet.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="cup-state.js" defer></script>
+  <link rel="stylesheet" href="recorder.css">
+  <script src="recorder.js" defer></script>
+  <link rel="stylesheet" href="relay.css">
+  <script src="relay.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-screen="home">
+  <svg class="library" aria-hidden="true" width="0" height="0">
+    <defs>
+      <linearGradient id="metal" x2="0" y2="1">
+        <stop stop-color="#729ff4"/><stop offset=".45" stop-color="#284e96"/><stop offset=".5" stop-color="#133568"/><stop offset="1" stop-color="#051731"/>
+      </linearGradient>
+      <linearGradient id="runway" x2="0" y2="1"><stop stop-color="#163d79"/><stop offset="1" stop-color="#0a1f44"/></linearGradient>
+      <symbol id="landingPad" viewBox="0 0 260 142">
+        <path d="M46 61h168l-16 39-43 23h-50l-43-23Z" fill="#07142f" stroke="#081931" stroke-width="4"/>
+        <path d="m64 73 10 23 31 17 6-10-10-23Zm132 0-10 23-31 17-6-10 10-23Z" fill="url(#metal)"/>
+        <path d="M84 99 103 109M176 99 157 109M111 121H149" stroke="currentColor" stroke-width="5"/>
+        <path d="M112 115H148L142 138H118Z" fill="currentColor" opacity=".37"/>
+        <path d="M10 42H250V65L226 84 170 99H90L34 84 10 65Z" stroke="#051836" stroke-width="6" fill="url(#metal)"/>
+        <path d="M14 56 39 76 95 90H165L221 76 246 56" stroke="currentColor" stroke-width="4" fill="none"/>
+        <path d="M30 65V46M47 75V61M68 80V65M230 65V46M213 75V61M192 80V65" stroke="#16305c" stroke-width="7"/>
+        <path d="M10 42 44 17 91 7H169L216 17 250 42 216 68 169 80H91L44 68Z" stroke="#0a214d" stroke-width="6" fill="#8faee6"/>
+        <path d="M21 42 48 21 93 12H167L212 21 239 42 212 63 167 74H93L48 63Z" stroke="currentColor" stroke-width="5" fill="url(#runway)"/>
+        <ellipse cx="130" cy="42" rx="66" ry="24" fill="none" stroke="currentColor" stroke-dasharray="13 6" opacity=".62" stroke-width="3"/>
+        <path d="M48 33 58 42 48 51M212 33 202 42 212 51" stroke="currentColor" stroke-width="5" fill="none"/>
+        <path d="M91 77h78M95 9h70" stroke="#e6f6ff" stroke-width="4"/>
+      </symbol>
+      <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 1 3 14h7l-1 9 12-14h-8Z"/></symbol>
+      <symbol id="helpMark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .25-1 1.6M12 16.6v.02"/></symbol>
+    </defs>
+  </svg>
+  <div class="site">
+    <header class="top">
+      <div class="wordmark" aria-label="Drop Call">
+        <svg viewBox="0 0 67 48" aria-hidden="true">
+          <path d="m0 6 28 5 5 11L14 16ZM9 22l21 5 4 9L21 32ZM67 6l-28 5-5 11 19-6ZM58 22l-21 5-4 9 13-4Z" fill="currentColor"/>
+          <path d="m25 37 8 3 9-3-9 10Z" fill="#f7ffff"/>
+        </svg>
+        <span>DROP<i>CALL</i></span>
+      </div>
+      <span class="brand-note">FAN ARCADE</span>
+      <div class="utilities">
+        <button class="util" id="sound" aria-pressed="false" aria-label="Sound effects">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="soundPath" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button class="util" id="help" aria-label="How to play"><svg class="icon" aria-hidden="true"><use href="#helpMark"/></svg><span>How to play</span></button>
+        <button class="util" id="pause" aria-label="Pause game" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></button>
+      </div>
+    </header>
+
+    <main id="playground">
+      <div class="deck">
+        <section id="board" aria-label="Three landing pads">
+          <div class="gridlines"></div>
+          <div class="topline"><span id="turn">Free practice</span><span id="cargo">No timer</span></div>
+          <div id="wind" aria-label="Wind instructions">
+            <span id="from"></span><span id="moves"></span>
+          </div>
+          <div class="edge west" aria-hidden="true">«</div><div class="edge east" aria-hidden="true">»</div>
+          <div class="airspace" aria-hidden="true">
+            <div class="flyer" id="jet"><img src="jet.svg" draggable="false" alt=""></div>
+            <div class="flyer" id="echo" hidden><img src="jet.svg" draggable="false" alt=""></div>
+          </div>
+          <div id="pads" role="group" aria-label="Landing guesses"></div>
+          <div id="stamp" aria-hidden="true" hidden></div>
+          <div id="bar" hidden><div id="fuel"></div></div>
+        </section>
+        <div class="tray">
+          <div id="practice"><span class="pulse"></span><span id="example">Try a call. Tap the pad where the jet will land.</span>
+            <button id="passFan" hidden><span id="passLabel"></span><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+            <button id="again" hidden>Try again</button>
+          </div>
+          <button id="openBoard" aria-haspopup="dialog" aria-controls="crowdBoard" hidden>
+            <span class="streakBadge" aria-hidden="true"><svg class="icon"><use href="#bolt"/></svg></span>
+            <span class="streakText">Crowd streak <strong id="streakNow">0</strong>
+              <span id="streakGoal"></span>
+            </span>
+            <span class="boardLink">Booth stats <svg class="icon" aria-hidden="true"><use href="#forward"/></svg></span>
+          </button>
+          <div id="controls" hidden>
+            <div id="p1" class="pilotRow" role="group" aria-label="Player one controls"></div>
+            <div id="p2" class="pilotRow" role="group" aria-label="Player two controls" hidden></div>
+          </div>
+          <div id="finished" hidden>
+            <span id="flightCode"></span><span id="runSummary"></span>
+          </div>
+          <section id="relayPanel" aria-label="Pass the game to another fan" hidden>
+            <div class="relayDetails">
+              <p class="overline"><span class="diamond"></span> <span id="relayLabel"></span></p>
+              <p id="relayTeaser"></p>
+            </div>
+            <button id="nextFan">Next fan <svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+            <div id="relayTimer" hidden>
+              <span id="relaySeconds"></span>
+              <button id="holdFan">Hold</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="home" class="side">
+        <div id="briefing">
+        <p class="overline"><span class="diamond"></span> 10 drops &nbsp; / &nbsp; 60 seconds</p>
+        <h1>CALL THE<br><em>LANDING.</em></h1>
+        <p class="lead">Start at the jet. Move one pad per wind arrow. Past the edge? Wrap to the other side.</p>
+        <p class="tip"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg>Save your three doubles for big calls.</p>
+        </div>
+        <section id="crowd" aria-label="One-shot crowd challenge" hidden>
+          <p class="overline"><span class="diamond"></span><span id="crowdLabel"></span></p>
+          <h1><span id="crowdTitle"></span><br><em id="crowdFocus"></em></h1>
+          <p id="crowdPrompt" class="lead"></p>
+          <div id="crowdFlow" aria-label="Points if the original caller hit instead" hidden></div>
+          <p id="crowdRecord"></p>
+          <button id="shiftOpen" hidden>Same wind, new start →</button>
+        </section>
+        <div id="mode" role="group" aria-label="Players">
+          <button id="solo" aria-pressed="true">Solo</button>
+          <button id="duel" aria-pressed="false">2 players</button>
+        </div>
+        <p id="cupNote" class="tip" hidden>Local bracket · Two players</p>
+        <button class="primary" id="start">Start run <svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+        <p class="foot" id="setupNote">No sign-in · Play by touch or keyboard</p>
+        <nav id="sessions" aria-label="Local play options">
+          <button id="enableBooth" aria-pressed="false" aria-describedby="boothHelp" hidden>
+            <span class="beacon" aria-hidden="true"></span> <span id="boothName">Booth off</span>
+          </button>
+        </nav>
+        <p id="boothHelp" hidden><span id="idleNote">Idle practice shows a demo. </span>Results pass to the next fan in 20 seconds. Tap Hold to stay.</p>
+      </section>
+      <section id="race" class="side" hidden>
+        <div class="raceHeading">
+          <p class="overline" id="phase">Make a call</p>
+          <strong id="timer" aria-label="Seconds remaining">60<small>s</small></strong>
+        </div>
+        <div id="scores"></div>
+        <p class="tip" id="raceHint">Call before the line runs out. Change your mind anytime before it locks.</p>
+      </section>
+      <section id="result" class="side" hidden>
+        <p class="overline" id="status">Flight complete</p>
+        <h2 id="headline" tabindex="-1"></h2>
+        <div id="totals"></div>
+        <button id="retry" class="primary">Play again <svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+        <button id="handoff" class="primary" hidden>Back to bracket →</button>
+        <button id="reviewRun" class="minor">Replay my decisions</button>
+        <button id="same" class="minor">Replay this course</button>
+        <button id="back" class="minor">Switch mode</button>
+      </section>
+    </main>
+    <footer><span id="course">Open play</span><span>Independent fan game</span></footer>
+  </div>
+  <dialog id="shiftModal" aria-labelledby="shiftTitle" aria-describedby="shiftFooter">
+    <div class="dialogBody">
+      <p class="overline">Booth practice · One try</p>
+      <h2 id="shiftTitle">Same wind.<br>New start.</h2>
+      <p id="shiftPath"><strong id="shiftOrigin"></strong> <span role="img" id="shiftWind"></span></p>
+      <div id="shiftPads" aria-label="Choose the landing pad" role="group">
+        <button data-pad="1">1</button><button data-pad="2">2</button><button data-pad="3">3</button>
+      </div>
+      <div id="shiftTrail" aria-hidden="true"></div>
+      <p id="shiftResult" role="status"></p>
+      <p id="shiftFooter">Practice leaves the scores and crowd streak untouched.</p>
+      <button class="minor" id="shiftClose">Back to the booth</button>
+    </div>
+  </dialog>
+  <dialog id="crowdBoard" aria-labelledby="boardTitle">
+    <div class="dialogBody">
+      <div class="statsSwitch">
+        <button id="viewCrowd" aria-pressed="true">Crowd streak</button>
+        <button id="viewPilots" aria-pressed="false">Top flights</button>
+      </div>
+      <h2 id="boardTitle">Crowd streak</h2>
+      <section id="podium" hidden aria-label="Top three pilot scores">
+        <p id="pilotTally"></p>
+        <ol id="pilotRows"></ol>
+        <p class="boardRule">Ranked by share of the perfect score for that course. Equal shares tie. First three seats shown.</p>
+        <p class="boardRule">Fresh booth runs only. Idle seats and replays sit out. No names saved. Reload to clear.</p>
+      </section>
+      <div class="recordStrip">
+        <strong id="currentRun"></strong>
+        <span>in a row</span>
+        <span>Best <b id="recordRun"></b></span>
+      </div>
+      <div class="goalTrack" aria-hidden="true"><span id="goalFill"></span></div>
+      <p id="recordTarget"></p>
+      <p class="boardRule">Get a Crowd Call right to extend the streak together. A miss starts it over. Skips are free.</p>
+      <dl class="boothCounts">
+        <div><dt>Shown</dt><dd id="shownCount"></dd></div>
+        <div><dt>Answered</dt><dd id="answerCount"></dd></div>
+        <div><dt>Correct</dt><dd id="hitCount"></dd></div>
+      </dl>
+      <p id="responseTime"></p>
+      <p id="shiftTally" hidden></p>
+      <p class="boardRule">Counts Crowd Calls opened in booth mode, including repeat plays. No names collected. Reload to clear.</p>
+      <button id="closeBoard" class="primary">Back to play</button>
+    </div>
+  </dialog>
+  <dialog id="recorder" aria-labelledby="recTitle">
+    <div class="rec-head">
+      <div><h2 id="recTitle">Replay my decisions</h2><p>Move a boost or fix a miss. The real score stays locked.</p></div>
+      <button id="closeRecord">Done</button>
+    </div>
+    <div id="recSwitch" aria-label="Explore one player at a time" role="group">
+      <button id="switchP1">Player 1</button><button id="switchP2">Player 2</button>
+    </div>
+    <section id="coach" hidden aria-labelledby="coachTitle">
+      <div class="guessHead">
+        <strong id="coachLead"></strong>
+        <span>From the real score</span>
+      </div>
+      <h3 id="coachTitle"></h3>
+      <p id="coachHelp">Keep every landing. Each move spends a spare double or shifts an existing one.</p>
+      <div id="guess" role="group" aria-labelledby="coachTitle" aria-describedby="coachHelp">
+        <button type="button" value="1">1</button>
+        <button type="button" value="2">2</button>
+        <button type="button" value="3">3</button>
+        <button type="button" value="0">No way</button>
+      </div>
+      <div id="coachAnswer" role="status" aria-atomic="true">
+        <strong id="coachResult"></strong>
+        <p id="coachRoute"></p>
+        <p id="coachMargin"></p>
+      </div>
+      <button id="studyPlan" type="button" hidden>Apply in replay</button>
+    </section>
+    <h3 class="replaySub">Move a boost</h3>
+    <div class="rec-scores" aria-live="polite" aria-atomic="true">
+      <span>Real score<strong id="actual"></strong></span>
+      <span>What if<strong id="adjusted"></strong></span><b id="swing"></b>
+    </div>
+    <p id="verdict" tabindex="-1"></p>
+    <section id="cards" aria-label="Choose up to three completed calls to double"></section>
+    <p id="routeNote"></p>
+    <p id="boostTip" role="status"></p>
+    <p id="hindsight"></p>
+    <div class="rec-actions"><button id="ideal">Show best moves</button><button id="restore">Restore play</button></div>
+    <section id="dualTrace" aria-labelledby="raceLabel" hidden>
+      <h3 class="replaySub" id="raceLabel">Both plans, head to head</h3>
+      <p>Switch players above to change either plan. Bars show the lead after each drop.</p>
+      <div id="raceFinal" role="status" aria-atomic="true">
+        <strong id="raceTitle"></strong><p id="raceLine"></p>
+      </div>
+      <p id="raceKey"></p>
+      <div id="racePlot" aria-hidden="true"><span><i></i>1</span><span><i></i>2</span><span><i></i>3</span><span><i></i>4</span><span><i></i>5</span><span><i></i>6</span><span><i></i>7</span><span><i></i>8</span><span><i></i>9</span><span><i></i>10</span></div>
+      <div id="raceDetail" aria-live="polite" aria-atomic="true">
+        <strong id="raceStep"></strong><p id="raceScore"></p>
+      </div>
+      <div class="raceNav">
+        <button type="button" id="racePrev" aria-label="Previous drop">←</button>
+        <button type="button" id="raceJump">Biggest swing</button>
+        <button type="button" id="raceNext" aria-label="Next drop">→</button>
+      </div>
+      <button type="button" id="raceClear">Restore both plans</button>
+        <section id="replies" aria-label="Every rival plan">
+          <h3 class="replaySub">Will your plan hold?</h3>
+          <div role="status" aria-atomic="true">
+            <strong id="replyName"></strong>
+            <div id="replyBar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p id="replyKey"></p>
+          </div>
+          <p id="replyHint"></p><p id="replyProof"></p>
+          <button id="replyTry" type="button"></button>
+        </section>
+    </section>
+    <section id="saveView" hidden aria-labelledby="saveTitle">
+      <h3 class="replaySub">Fix one miss</h3>
+      <p>Uses the doubles spent in the actual game. A pass becomes a single.</p>
+      <div id="misses" role="group" aria-label="Choose a missed drop"></div>
+      <div role="status" aria-atomic="true"><strong id="saveTitle"></strong><p id="saveProof"></p></div>
+    </section>
+  </dialog>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="dialogBody">
+      <p class="overline" id="panelKicker">Flight school</p>
+      <h2 id="panelTitle">How to play</h2>
+      <div id="guide">
+        <p>Read the arrows from left to right. Each shifts the jet one pad. The pads loop in both directions.</p>
+        <div class="lesson" aria-label="Start on pad 2, then right to 3, then right to 1">2 <b>→</b> 3 <b>→</b> 1</div>
+        <p>Pick the landing before the bar empties. You have 4.4 seconds per call. Watch the jet fly the route, then make the next call.</p>
+        <p>Hit the pad to collect its points. Each previous hit in a row adds 25, up to 75. A miss resets the streak.</p>
+        <p>Arm <b>2×</b> to double the whole award. You get three. A wrong call uses one, a blank call keeps it. Tap again before lock to cancel.</p>
+        <p id="crowdGuide" hidden>Next fan passes a missed call to someone else for an untimed try. Changes to later streaks are shown separately. The original score stays locked. Booth mode passes the game after 20 seconds on the result screen. Hold, help or replay stops that timer. Pass another missed landing to the next fan to build a shared streak.</p>
+        <p><b>P1</b> &nbsp; A S D · W doubles &nbsp; <b>P2</b> &nbsp; J K L · I doubles</p>
+        <p>In a duel, use your own row. Most points wins. Equal scores tie. Escape or P pauses play.</p>
+      </div>
+      <button id="resume" class="primary">Got it</button>
+      <button id="rules" class="minor" hidden>How to play</button>
+      <button id="leave" class="minor" hidden>End run and go home</button>
+    </div>
+  </dialog>
+  <div id="live" class="sr" role="status" aria-atomic="true"></div>
+  <noscript>Enable JavaScript in this browser to play the local game.</noscript>
+</body>
+</html>
