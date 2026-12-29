@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/championship.py</file>
+  <line>139</line>
+  <module>Booth</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/championship.py" />
+  <problem_class id="PyTypeCheckerInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Incorrect type</problem_class>
+  <description>Expected type 'SupportsIndex | slice', got 'str' instead</description>
+  <highlighted_element>&quot;code&quot;</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>6</length>
+</problem>
+</problems>
