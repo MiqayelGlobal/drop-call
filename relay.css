@@ -1,0 +1,227 @@
+/* The next fan sees only the last missed route. The tournament never renders it. */
+#openBoard{
+  width:100%;min-height:64px;gap:13px;padding:10px 22px;text-align:left;
+  background:linear-gradient(103deg,#193e63,#102546);color:var(--paper);
+}
+.streakBadge{display:grid;place-items:center;flex:none;width:36px;height:36px;background:var(--lime);color:var(--ink);border-radius:50%}
+.streakText{font-size:17px;line-height:1.25}
+#streakNow{display:inline-block;font:italic 500 21px/1 var(--display);color:var(--lime);margin-left:3px}
+#streakGoal{display:block;color:#c4daf0;font-size:14px;font-weight:500}
+.boardLink{display:flex;gap:6px;align-items:center;flex:none;margin-left:auto;color:var(--cyan);font-size:15px}
+.boardLink svg{width:18px}
+#pilotRows:empty:before{content:"";height:110px;background:url("jet.svg") center center/contain no-repeat}
+@media(min-height:541px),(max-width:639px){
+  #crowdBoard .dialogBody{min-height:100%;display:flex;flex-direction:column}
+  #crowdBoard #closeBoard{margin-top:auto}
+  #podium #pilotRows{margin-bottom:13px}
+}
+.statsSwitch{display:flex;gap:6px;background:#102d4f;border-radius:13px;padding:4px;margin:0 0 10px}
+.statsSwitch button{flex:1;min-height:40px;border-radius:10px;background:none;padding:0 4px;font:700 14px/1.15 var(--mono);color:#c4daf0}
+.statsSwitch button[aria-pressed=true]{background:var(--cyan);color:var(--ink)}
+.statsSwitch button:hover:not([aria-pressed=true]){color:#fff;background:#224971}
+#crowdBoard.pilots .dialogBody>:is(.recordStrip,.goalTrack,#recordTarget,.boardRule,.boothCounts,#responseTime){display:none}
+#pilotTally{margin:0 0 12px;color:var(--lime);font-weight:700}
+#pilotRows{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#pilotRows li{position:relative;isolation:isolate;overflow:hidden;padding:12px 14px;display:flex;gap:14px;align-items:center;border-radius:14px;background:#13335b;color:var(--cyan)}
+#pilotRows li:before{content:'';position:absolute;inset:0;z-index:-1;background:#1d456a;transform:scaleX(var(--rate));transform-origin:left}
+#pilotRows li:first-child{color:var(--lime)}
+#pilotRows li:first-child:before{background:#254f57}
+#pilotRows b,#pilotRows strong{font:italic 500 clamp(22px,4vw,32px)/1 var(--display)}
+#pilotRows strong{margin-left:auto}
+#pilotRows span{font-weight:700;font-size:16px;color:white}
+#pilotRows small{display:block;color:#d4e6fa;font:500 13px/1.5 var(--mono)}
+@media(max-width:370px){
+  #pilotRows li{gap:8px;padding:10px 8px}
+  #pilotRows span{font-size:14px}
+  #pilotRows small,.statsSwitch button{font-size:12px}
+}
+@media(max-height:540px) and (min-width:640px){
+  #crowdBoard .dialogBody>.statsSwitch{grid-row:1;min-width:0}
+  #crowdBoard .statsSwitch button{min-height:36px}
+  #crowdBoard.pilots .dialogBody #podium{display:contents}
+  #crowdBoard.pilots #pilotRows{grid-column:2;grid-row:1/7;align-content:center}
+  #crowdBoard.pilots #pilotRows li{padding:9px;gap:10px}
+  #crowdBoard.pilots #pilotTally{margin:0}
+  #crowdBoard.pilots .dialogBody{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+  .statsSwitch button{transition:background .18s,color .18s,transform .15s}
+  .statsSwitch button:active{transform:translateY(2px)}
+  #pilotRows li{animation:enter .2s ease-out var(--wait) backwards}
+  #pilotRows li:before{animation:fillStreak .35s ease-out var(--wait) backwards}
+}
+#crowdBoard .dialogBody{padding-bottom:31px}
+#crowdBoard .overline{font-size:12px}
+#crowdBoard #boardTitle{font-size:clamp(32px,9vw,48px)}
+.recordStrip{display:flex;align-items:baseline;gap:9px;color:var(--lime);font-size:19px}
+.recordStrip span:last-child{margin-left:auto;color:var(--cyan)}
+.recordStrip strong,.recordStrip b,.boothCounts dd{font:italic 500 38px/1.08 var(--display)}
+.recordStrip strong{font-size:58px}
+.goalTrack{height:8px;margin:10px 0;border-radius:5px;overflow:hidden;background:#224972}
+#goalFill{display:block;transform-origin:left;height:100%;background:var(--lime)}
+#recordTarget{color:var(--lime);font-weight:700}
+.boardRule{color:#bed2ea;font-size:15px}
+.boothCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 10px;gap:6px}
+.boothCounts div{padding:12px 1px;background:#183862;text-align:center;border-radius:12px}
+.boothCounts dt{font-size:14px;color:#cae5ff}
+.boothCounts dd{margin:2px 0 0;font-size:32px}
+.boothCounts div:last-child dd{color:var(--lime)}
+#responseTime{font-size:15px}
+#closeBoard{margin-top:4px}
+@media(hover:hover){#openBoard:hover{box-shadow:inset 0 0 0 100px #5ed1ff10}#openBoard:hover .boardLink{color:white}}
+@media(prefers-reduced-motion:no-preference){
+  #openBoard{animation:enter .24s ease-out backwards}
+  #streakNow.changed{--accent:var(--paper)}
+  #openBoard:active{transform:translateY(2px)}
+  #crowdBoard[open] #goalFill{animation:fillStreak .32s ease-out}
+  @keyframes fillStreak{from{transform:scaleX(0)}}
+}
+@media(max-width:980px),(max-height:540px){
+  #openBoard{min-height:55px;gap:8px;padding:8px 13px}
+  .streakBadge{width:29px;height:29px}
+  .streakText{font-size:15px}
+  #streakNow{font-size:18px}
+  #streakGoal{font-size:12px}
+  .boardLink{font-size:13px;gap:3px}
+}
+@media(max-width:370px){
+  #openBoard{padding:8px 11px}
+  .streakBadge{display:none}
+  .boardLink{font-size:12px}
+  .recordStrip{font-size:16px}
+  .recordStrip strong{font-size:46px}
+  .boothCounts dt{font-size:13px}
+  .boardRule,#responseTime{font-size:14px}
+}
+@media(max-height:540px) and (min-width:640px){
+  #crowdBoard{width:min(740px,96%)}
+  #crowdBoard .dialogBody{
+    display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:16px 22px 20px;
+    grid-template-rows:auto auto auto auto auto 1fr auto;
+  }
+  #crowdBoard .dialogBody > *{grid-column:1;margin:0}
+  #crowdBoard #boardTitle{font-size:33px;margin-top:3px}
+  #crowdBoard .recordStrip strong{font-size:42px}
+  #crowdBoard .recordStrip b{font-size:32px}
+  #crowdBoard .goalTrack{margin:6px 0}
+  #crowdBoard .boardRule,#crowdBoard #responseTime{font-size:14px;margin-top:8px}
+  #crowdBoard .boothCounts{grid-column:2;grid-row:1/4;align-self:center}
+  #crowdBoard #responseTime{grid-column:2;grid-row:4/6}
+  #crowdBoard #responseTime + .boardRule{grid-column:2;grid-row:6}
+  #crowdBoard #closeBoard{grid-column:1/-1;grid-row:7;margin-top:12px}
+}
+#passFan{
+  flex:none;color:var(--ink);background:var(--cyan);padding:6px 13px;
+  min-height:44px;margin-left:auto;font-size:15px;border-radius:12px;gap:6px;
+}
+#passFan .icon{width:18px}
+#passFan:not([hidden]) + #again{margin-left:0;min-height:44px}
+@media(hover:hover){#passFan:hover{background:#befffa}}
+@media(prefers-reduced-motion:no-preference){#passFan{animation:enter .2s ease-out backwards}}
+@media(max-width:1110px){
+  #practice:has(#passFan:not([hidden])){flex-wrap:wrap;gap:4px 10px}
+  #practice:has(#passFan:not([hidden])) #example{flex:1 0 85%}
+  #passFan{margin:2px auto 0 0;font-size:14px}
+}
+@media(max-width:370px){
+  #passFan{padding:5px 9px;font-size:13px}
+  #passFan .icon{display:none}
+}
+#sessions{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:9px}
+#sessions #cupLink{margin:0;display:flex;align-items:center;min-height:42px}
+#enableBooth,#holdFan,#nextFan{min-height:42px;padding:6px 13px;border-radius:12px}
+#enableBooth,#holdFan{color:var(--cyan);background:#112849;font-size:14px}
+#enableBooth[aria-pressed=true]{background:#25425c;color:var(--lime)}
+.beacon{width:8px;height:8px;border-radius:50%;border:2px solid currentColor}
+#enableBooth[aria-pressed=true] .beacon{background:currentColor;box-shadow:0 0 10px #d4ff5477}
+#setupNote{text-wrap:balance}
+#boothHelp{font-size:13px;color:var(--muted);max-width:42ch;margin:7px auto 0;text-align:center}
+#relayPanel{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:12px 20px;padding:18px 22px;border-top:1px solid #41658e;
+  background:linear-gradient(114deg,#12294b,#173963);
+}
+#relayTeaser{font-size:16px;color:var(--paper);margin-top:5px;line-height:1.28;max-width:39ch}
+#nextFan{background:var(--cyan);color:var(--ink);font-size:17px;min-height:49px;padding:7px 19px}
+#relayTimer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 14px/1.2 var(--mono);color:var(--lime)}
+#holdFan{font:650 14px/1.1 var(--text);min-width:90px}
+#crowd h1{font-size:clamp(47px,5.25vw,76px)}
+#crowdRecord{font-size:15px;color:var(--muted);margin-top:12px}
+#crowdFlow{display:flex;align-items:stretch;gap:6px;margin-top:14px}
+#crowdFlow div{
+  flex:1 1 0;min-width:0;text-align:center;text-transform:uppercase;
+  font:700 clamp(10px,.95vw,13px)/1.2 var(--mono);color:var(--cyan);
+  background:#16385e;border-radius:12px;padding:10px 2px;
+}
+#crowdFlow div:first-child{color:var(--ink);background:var(--lime)}
+#crowdFlow strong{display:block;font:italic 500 clamp(22px,2.25vw,33px)/1.12 var(--display);margin-top:4px}
+@media (hover:hover){
+  #enableBooth:hover,#holdFan:hover{background:#274875}
+  #nextFan:hover{background:#befffa}
+}
+@media (max-width:980px){
+  #relayPanel{padding:13px 16px;gap:10px}
+  #relayTeaser{font-size:14px}
+  #nextFan{font-size:15px;padding:5px 13px}
+}
+@media (max-width:820px){
+  #sessions{margin-top:4px}
+  #crowd h1{font-size:clamp(29px,8vw,49px)}
+  #crowdRecord{font-size:13px;margin-top:6px}
+  #crowdFlow{gap:5px;margin-top:9px}
+  #crowdFlow div{font-size:11px;padding:7px 2px}
+  #relayPanel{padding:12px 13px;gap:8px}
+  #nextFan{padding:5px 11px;min-height:46px;font-size:14px;gap:4px}
+  #relayTimer{font-size:13px}
+  #boothHelp{font-size:12px}
+}
+@media(max-width:370px){
+  #crowd h1{font-size:26px}
+  #relayPanel{padding:11px;gap:6px}
+  #relayPanel .overline{font-size:10px}
+  #relayTeaser{font-size:13px}
+  #nextFan{padding:5px 9px}
+  #nextFan .icon{display:none}
+  #crowdFlow div{font-size:10px}
+  #holdFan,#enableBooth{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:540px) and (min-width:640px){
+  #crowd h1{font-size:27px}
+  #crowdRecord{font-size:12px;margin-top:6px}
+  #crowdFlow{gap:3px;margin-top:6px}
+  #crowdFlow div{padding:4px 1px;font-size:9px}
+  #crowdFlow strong{font-size:18px}
+  #sessions{margin-top:4px;gap:9px}
+  #enableBooth{font-size:12px;padding:4px 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #relayPanel,#boothHelp,#crowdFlow div{animation:enter .24s ease-out both}
+  #crowdFlow div{animation-delay:var(--delay)}
+  #nextFan:active,#holdFan:active,#enableBooth:active{transform:translateY(2px)}
+}
+#shiftOpen,#shiftPads button{border:1px solid #6bd9ff80;background:#103e66;color:#c2f4ff;min-height:46px;font-weight:800;border-radius:12px}
+#shiftOpen{padding:10px 14px;margin-top:9px}
+#shiftModal{width:min(440px,95vw);overflow:auto;max-height:95dvh}
+#shiftModal .dialogBody{display:grid;gap:12px;padding:clamp(16px,4vw,30px)}
+#shiftModal .dialogBody>*{margin:0}
+#shiftModal h2{font-size:clamp(32px,6vw,46px);line-height:1.04}
+#shiftPath,#shiftTrail,#shiftPads{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:21px}
+#shiftPath{justify-content:space-between}
+#shiftOrigin{border-radius:8px;padding:6px 10px;background:#ffd561;color:#122742}
+#shiftWind{font-size:clamp(21px,5vw,26px);white-space:nowrap;color:#94f3ff}
+#shiftPads button{flex:1;font-size:24px;min-height:60px}
+#shiftPads button.correct,#shiftTrail span:last-child{background:#93ffcd;color:#002b26}
+#shiftPads button.miss{color:#ffbaaf;border-color:#ff907b}
+#shiftTrail{min-height:28px}
+#shiftTrail span{display:grid;place-content:center;width:30px;height:28px;background:#254a71;border-radius:7px;font-size:17px;font-weight:800}
+#shiftResult{font-weight:700;line-height:1.3;min-height:2.6em}
+#shiftFooter{color:#bbd3ea;font-size:14px}
+#shiftTally{font-size:14px;color:#92ffd4;margin-top:8px}
+#crowdBoard.pilots #shiftTally{display:none}
+@media (max-height:520px) and (orientation:landscape){#crowdBoard #shiftTally{grid-column:1;grid-row:6}#shiftModal .dialogBody{gap:7px}}
+@media(hover:hover){#shiftOpen:hover,#shiftPads button[aria-disabled=false]:hover{background:#195789}}
+@media(prefers-reduced-motion:no-preference){
+ #shiftTrail span{animation:enter .2s ease-out var(--wait) backwards}
+ #shiftOpen,#shiftPads button{transition:transform .13s ease,background .18s ease}
+ #shiftOpen:active,#shiftPads button[aria-disabled=false]:active{transform:translateY(2px)}
+}
