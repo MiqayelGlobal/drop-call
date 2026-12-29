@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/championship.py</file>
+  <line>1</line>
+  <module>Booth</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/championship.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>&quot;&quot;&quot;Build a fair, reproducible tournament for Drop Call using the shipped engine.&quot;&quot;&quot; import argparse ...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>6553</length>
+</problem>
+</problems>
