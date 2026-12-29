@@ -1,0 +1,59 @@
+{
+ "version": "PC-252.28539.186",
+ "source": "3d485cd2cc6596648948a776423ed6d7e9e3fe6498aa9e54346202232e9b9196",
+ "before": "883d2eb8fe126462ac9b93cdd50b59a10d636115c60dd69ef1c7345c6bd56eef",
+ "files": {
+  "PyInterpreterInspection.xml": "d127aecb61071276b8f09c1901b01adcc00747ff01dc17f3a43823cdb98fd6db",
+  "PyTypeCheckerInspection.xml": "2466524ffafea35cf2afd4a9cb10714dd10ff48604ef1eb3201d77e9d509cc4c",
+  "Booth.xml": "f8158edef6db7d0db76848dd940b16a469993d95a8d057e58ed21d08ee9a1861"
+ },
+ "attempts": {
+  "1": {
+   "logSHA256": "aa112d13bbd3d10099908bc1ff0721f8890e8c15f0c436b7aa9a88925ac5d1ca",
+   "xmlCount": 2,
+   "inspectedScript": true
+  },
+  "2": {
+   "logSHA256": "adb786f57b23c9891334d3e5847dbf0d5c670a5c66f13651e62b43af864bb916",
+   "xmlCount": 0,
+   "inspectedScript": false
+  },
+  "3": {
+   "logSHA256": "05362a29bb99c1bfb6ff703677e5b5bea8e5b219cb83b8566e0d4e6f62ad600e",
+   "xmlCount": 10,
+   "inspectedScript": false
+  },
+  "4": {
+   "logSHA256": "4a16e1e5967e7fcce2a3740d35fb14221d6f5d2e4b0aad81ddcb84dd63cc410d",
+   "xmlCount": 0,
+   "inspectedScript": false
+  },
+  "5": {
+   "logSHA256": "289f6a7e10edbf27277e07a5a1904b000cfe2a9eb416cb6648a99e5f2479b3ce",
+   "xmlCount": 2,
+   "inspectedScript": true,
+   "issues": [
+    "PyTypeCheckerInspection.xml"
+   ]
+  },
+  "6": {
+   "logSHA256": "87072a7e0f31e73b34cfcae734262c4a6c8e28c509af4953f8e359bca15f1557",
+   "xmlCount": 1,
+   "inspectedScript": true,
+   "issues": []
+  },
+  "7": {
+   "logSHA256": "45965e9aa10f9901af271d056fb1d99a4f4d7b7850aec22b0a3f6b7c8af8a0cb",
+   "xmlCount": 1,
+   "inspectedScript": true,
+   "issues": [],
+   "detailsSHA256": "d4ddf09b1919c293d156fa98ca4ce27cfcee3915d7073cf8689d8951f52a481c",
+   "evidence": [
+    "Inspecting with the 'Booth' profile",
+    "2026-12-29 06:46:35,073 [   4081]   WARN - #c.i.o.p.Task - Empty title for backgroundable task.",
+    "Analyzing code in \u2026\\championship.py",
+    "Done."
+   ]
+  }
+ }
+}
