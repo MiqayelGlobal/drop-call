@@ -1,0 +1,303 @@
+{
+  "engineSha256": "5ec48f5e0f5bb1985da6ff6cef6f2067c0a7a9af3a9324e41c4206c0d11bec2a",
+  "routes": 180,
+  "boostSchedulesPerCourse": 176,
+  "duels": 8624,
+  "maximumScore": 3175,
+  "courses": [
+    {
+      "code": 10407,
+      "turns": 14,
+      "left": 19,
+      "wraps": 12
+    },
+    {
+      "code": 11154,
+      "turns": 14,
+      "left": 19,
+      "wraps": 14
+    },
+    {
+      "code": 11218,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 11831,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 11895,
+      "turns": 14,
+      "left": 19,
+      "wraps": 14
+    },
+    {
+      "code": 13120,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 13955,
+      "turns": 14,
+      "left": 18,
+      "wraps": 12
+    },
+    {
+      "code": 14245,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 14508,
+      "turns": 14,
+      "left": 19,
+      "wraps": 12
+    },
+    {
+      "code": 16530,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 17828,
+      "turns": 14,
+      "left": 19,
+      "wraps": 10
+    },
+    {
+      "code": 17918,
+      "turns": 14,
+      "left": 19,
+      "wraps": 12
+    },
+    {
+      "code": 18636,
+      "turns": 14,
+      "left": 18,
+      "wraps": 11
+    },
+    {
+      "code": 18778,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 19384,
+      "turns": 14,
+      "left": 18,
+      "wraps": 14
+    },
+    {
+      "code": 19908,
+      "turns": 14,
+      "left": 18,
+      "wraps": 11
+    },
+    {
+      "code": 19929,
+      "turns": 14,
+      "left": 18,
+      "wraps": 12
+    },
+    {
+      "code": 20190,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 21086,
+      "turns": 14,
+      "left": 18,
+      "wraps": 13
+    },
+    {
+      "code": 21606,
+      "turns": 14,
+      "left": 18,
+      "wraps": 15
+    },
+    {
+      "code": 22103,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 24431,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 25910,
+      "turns": 14,
+      "left": 18,
+      "wraps": 12
+    },
+    {
+      "code": 26479,
+      "turns": 14,
+      "left": 19,
+      "wraps": 14
+    },
+    {
+      "code": 26753,
+      "turns": 14,
+      "left": 18,
+      "wraps": 10
+    },
+    {
+      "code": 27830,
+      "turns": 14,
+      "left": 19,
+      "wraps": 12
+    },
+    {
+      "code": 29344,
+      "turns": 14,
+      "left": 19,
+      "wraps": 15
+    },
+    {
+      "code": 29368,
+      "turns": 14,
+      "left": 18,
+      "wraps": 10
+    },
+    {
+      "code": 29472,
+      "turns": 14,
+      "left": 19,
+      "wraps": 10
+    },
+    {
+      "code": 29521,
+      "turns": 14,
+      "left": 18,
+      "wraps": 10
+    },
+    {
+      "code": 30218,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 30911,
+      "turns": 14,
+      "left": 18,
+      "wraps": 10
+    },
+    {
+      "code": 31553,
+      "turns": 14,
+      "left": 18,
+      "wraps": 10
+    },
+    {
+      "code": 31579,
+      "turns": 14,
+      "left": 18,
+      "wraps": 12
+    },
+    {
+      "code": 32745,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 32966,
+      "turns": 14,
+      "left": 18,
+      "wraps": 12
+    },
+    {
+      "code": 33198,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 33341,
+      "turns": 14,
+      "left": 18,
+      "wraps": 13
+    },
+    {
+      "code": 34686,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 35170,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 36657,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 36966,
+      "turns": 14,
+      "left": 19,
+      "wraps": 12
+    },
+    {
+      "code": 37388,
+      "turns": 14,
+      "left": 19,
+      "wraps": 10
+    },
+    {
+      "code": 38685,
+      "turns": 14,
+      "left": 19,
+      "wraps": 11
+    },
+    {
+      "code": 38707,
+      "turns": 14,
+      "left": 18,
+      "wraps": 15
+    },
+    {
+      "code": 38887,
+      "turns": 14,
+      "left": 19,
+      "wraps": 13
+    },
+    {
+      "code": 39367,
+      "turns": 14,
+      "left": 18,
+      "wraps": 10
+    },
+    {
+      "code": 40026,
+      "turns": 14,
+      "left": 19,
+      "wraps": 14
+    },
+    {
+      "code": 40908,
+      "turns": 14,
+      "left": 19,
+      "wraps": 12
+    }
+  ]
+}
