@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 186" width="310" height="186">
+ <defs>
+  <linearGradient id="hull" x2=".34" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#cff7ff"/><stop offset=".7" stop-color="#73d5ff"/><stop offset="1" stop-color="#3374c4"/></linearGradient>
+  <linearGradient id="visor" x2=".6" y2="1"><stop stop-color="#062452"/><stop offset=".48" stop-color="#0c5390"/><stop offset="1" stop-color="#1ed3ff"/></linearGradient>
+  <linearGradient id="fin" x2="0" y2="1"><stop stop-color="#fdff9b"/><stop offset=".5" stop-color="#d2fe46"/><stop offset="1" stop-color="#87e346"/></linearGradient>
+  <g id="wing" stroke="#082444" stroke-linejoin="round">
+   <path d="M143 64 101 10 86 7 92 69Z" fill="#167abe" stroke-width="5"/>
+   <path d="M103 15 87 10 92 45 105 48Z" fill="url(#fin)" stroke="none"/>
+   <path d="M139 83 22 36 9 38 12 62 70 113 138 133Z" fill="#274879" stroke-width="7"/>
+   <path d="M132 75 17 35 26 61 115 99Z" fill="url(#hull)" stroke-width="4"/>
+   <path d="M45 45 49 68 66 76 60 51Z" fill="#217cbf" stroke="none"/>
+   <path d="M12 35 24 38 29 60 16 59Z" fill="url(#fin)" stroke-width="3"/>
+   <path d="M58 81 75 89 95 112 104 113 99 97Z" fill="#b8ff44" stroke="none"/>
+   <path d="M70 98 100 87 125 102 112 130 77 132Z" fill="#112b52" stroke-width="5"/>
+   <ellipse cx="96" cy="116" rx="24" ry="23" fill="url(#hull)" stroke-width="5"/>
+   <ellipse cx="96" cy="118" rx="17" ry="16" fill="#0b2947" stroke-width="3"/>
+   <ellipse cx="96" cy="118" rx="11" ry="10" stroke="#5cf8ff" stroke-width="4" fill="#1373ae"/>
+   <ellipse cx="96" cy="118" rx="5" ry="5" fill="#e9ffff" stroke="none"/>
+   <path d="M115 76 87 73 103 94 121 98Z" fill="#0e659c" stroke-width="4"/>
+  </g>
+ </defs>
+ <use href="#wing"/><use href="#wing" transform="translate(310 0) scale(-1 1)"/>
+ <path d="M155 15Q117 22 105 82L111 124 142 166 155 176 168 166 199 124 205 82Q193 22 155 15Z" fill="url(#hull)" stroke="#09254b" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M155 21Q134 22 119 63L121 81Q155 101 189 81L191 63Q177 22 155 21Z" fill="url(#visor)" stroke="#102b50" stroke-width="5"/>
+ <path d="M129 52Q141 30 162 31L174 41 129 72Z" fill="#9befff" opacity=".75"/>
+ <path d="M114 100 144 116 155 161 166 116 196 100 193 122 161 165H149L117 122Z" fill="#188ad7"/>
+ <path d="M120 101 155 123 190 101" fill="none" stroke="#f2ffff" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M140 144 155 153 170 144 155 165Z" fill="#d7ff64"/>
+</svg>
