@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#052754"/><stop offset=".26" stop-color="#1056aa"/>
+      <stop offset=".53" stop-color="#568dff"/><stop offset=".69" stop-color="#f0aff4"/><stop offset=".85" stop-color="#fd996f"/><stop offset="1" stop-color="#5b72dc"/>
+    </linearGradient>
+    <radialGradient id="haze"><stop stop-color="#fff2a9" stop-opacity=".97"/><stop offset=".4" stop-color="#ffa9a9" stop-opacity=".63"/><stop offset="1" stop-color="#fe8fdd" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff9d3"/><stop offset=".67" stop-color="#ffc78a"/><stop offset="1" stop-color="#ff9869"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#b1f5ff"/><stop offset=".47" stop-color="#8acce8"/><stop offset="1" stop-color="#7599fa"/></linearGradient>
+    <linearGradient id="billow" x2="0" y2="1"><stop stop-color="#ffdcc8"/><stop offset=".15" stop-color="#f4b5dc"/><stop offset=".55" stop-color="#9a87ec"/><stop offset="1" stop-color="#5267d7"/></linearGradient>
+    <linearGradient id="deep" x2="0" y2="1"><stop stop-color="#627ef4"/><stop offset=".4" stop-color="#3659b4"/><stop offset="1" stop-color="#07234a"/></linearGradient>
+    <linearGradient id="close" x2="0" y2="1"><stop stop-color="#2253a6"/><stop offset="1" stop-color="#071a38"/></linearGradient>
+    <path id="spark" d="M0-11 2-2 10 0 2 2 0 11-2 2-10 0-2-2Z"/>
+    <g id="starfield" fill="#b7f5ff">
+      <circle cx="42" cy="70" r="2"/><circle cx="115" cy="17" r="2"/><circle cx="143" cy="115" r="1.8"/>
+      <circle cx="157" cy="78" r="1"/><circle cx="48" cy="142" r="1.4"/><circle cx="12" cy="13" r="1.5"/>
+      <circle cx="192" cy="15" r="1.5"/><circle cx="83" cy="61" r="1.3"/><circle cx="93" cy="159" r="1.3"/>
+      <circle cx="236" cy="83" r="2"/><circle cx="216" cy="157" r="1"/><circle cx="274" cy="153" r="1.6"/>
+      <use href="#spark" transform="translate(194 103) scale(.57)"/>
+    </g>
+    <g id="spire">
+      <path d="M-52 7h104l-9-22H26v-155H14v-74h-28v74h-12V-15h-17Z" fill="#4262b5"/>
+      <path d="M-14-244H0v238h-26v-164h12Z" fill="#7084d8"/>
+      <path d="M-10-243v-18h20v18m-10-18v-36" stroke="#2e5cbb" stroke-width="4" fill="none"/>
+      <path d="M-42-197h84l-16 26h-52Z" fill="#506cc6"/>
+      <path d="M-52-202H52l-10 8h-84Z" fill="#eff0ff"/>
+      <path d="M-35-190h70M-21-143H18M-21-121H18M-21-99H18M-21-77H18" stroke="#a0b3f9" stroke-width="6"/>
+      <circle cy="-299" r="5" fill="#fff4ad"/>
+    </g>
+    <g id="ship">
+      <path d="M0 0 34-8 47-19 56-17 54-10 83-3 88 2 34 6Z" fill="#96dfff"/>
+      <path d="M0 0H88L75 5H27Z" fill="#2957a0"/>
+      <path d="M-105 2H22" stroke="#dffbff" stroke-width="2" opacity=".56"/>
+    </g>
+  </defs>
+  <path d="M0 0h1200v780H0z" fill="url(#sky)"/>
+  <ellipse cx="880" cy="478" rx="562" ry="419" fill="url(#haze)"/>
+  <circle r="128" cx="884" cy="466" fill="url(#sun)"/>
+  <g fill="none" stroke="#c3f8ff">
+    <circle cx="884" cy="466" r="162" stroke-width="2" opacity=".3"/>
+    <circle cx="884" cy="466" r="274" stroke-dasharray="4 13" opacity=".36" stroke-width="3"/>
+    <ellipse cx="884" cy="466" rx="390" ry="50" transform="rotate(-18 884 466)" opacity=".53" stroke-width="2"/>
+    <path d="M-10 420Q86 95 575-64M-30 343Q86 92 392-32M605 470Q995 304 1210 32" stroke-width="2" opacity=".2"/>
+    <path d="M-55 504C139 194 415 219 702-15" stroke-width="3" stroke-dasharray="4 17" opacity=".45"/>
+    <path d="M-5 205 285 86M902 89 1060-12M1024 240 1230 158" stroke-width="2" opacity=".3"/>
+  </g>
+  <g opacity=".75">
+    <use href="#starfield"/><use href="#starfield" transform="translate(278 152) rotate(-19)"/>
+    <use href="#starfield" transform="translate(540 47) scale(.88)"/>
+    <use href="#starfield" transform="translate(834 41) scale(1.28)"/>
+    <use href="#starfield" transform="translate(953 -27) rotate(9)"/>
+    <use href="#starfield" transform="translate(120 191) scale(.78)"/>
+    <use href="#spark" fill="white" x="357" y="175"/><use href="#spark" fill="white" x="991" y="257"/>
+  </g>
+  <g fill="url(#ice)" opacity=".6">
+    <path d="M-15 301c31-28 58-27 73-12q30-17 60 3c49-53 119-36 132 2q60-19 84 11l77 7H-15Z"/>
+    <path d="M923 318l88-8q22-26 58-11c25-43 75-56 116-22l33-14v58Z"/>
+    <path d="M375 378l96-7q11-21 46-8c30-38 90-31 112 4l77 10Z"/>
+  </g>
+  <g fill="#fbe9e6" opacity=".65">
+    <path d="M683 434h241l-195 7ZM846 448h310l-84 7H869ZM758 479h241l-49 6H814Z"/>
+  </g>
+  <use href="#ship" transform="translate(118 247) rotate(-11) scale(.72)"/>
+  <use href="#ship" transform="translate(166 270) rotate(-11) scale(.42)"/>
+  <use href="#ship" transform="translate(1110 191) scale(-.55 .55) rotate(-7)"/>
+  <path fill="url(#billow)" d="M0 406c68-59 146-22 158 34q76-49 111 30c75-96 165-79 192-15q70-31 117 19c37-32 65-31 106-10q68-9 106 66c88-57 161-23 185 25q36-73 104-56c24-46 86-68 142-44V801H-29Z"/>
+  <path fill="#9e8ee4" d="M0 457q69-43 125 16c37-24 71-18 92 20 66-41 94-11 132 8q67-29 108 11c90-29 151-30 202 15l52 1q23-41 91-22c83-46 132-36 181-5 15-19 27-28 76-22q70-87 155-33v334H-9Z"/>
+  <g opacity=".6">
+    <use href="#spire" transform="translate(70 640) scale(.89)"/>
+    <use href="#spire" transform="translate(173 631) scale(.58)"/>
+    <use href="#spire" transform="translate(359 637) scale(.57)"/>
+    <use href="#spire" transform="translate(716 612) scale(.41)"/>
+    <use href="#spire" transform="translate(1112 641) scale(.95)"/>
+    <use href="#spire" transform="translate(1068 630) scale(.5)"/>
+  </g>
+  <path fill="url(#deep)" d="M-10 474c101-8 160 55 149 97q46-27 84 1c66-97 169-55 191 15 30-18 56-11 79 22q65-64 136-31 43-46 131-26 78-54 142 15c35-29 84-33 115-31q72-97 204-62V799H-12Z"/>
+  <path fill="url(#close)" d="M-10 554q73-17 126 50c50-13 82 15 104 52q80-60 141 6c68-58 139-51 197 5 53-36 108-30 159 6q99-70 201-29c34-42 78-55 126-38 40-45 96-69 178-49v241H-13Z"/>
+  <path fill="#061e40" d="M-19 633q104-5 138 56c32-2 80 8 119 39 74-17 121-14 166 13 111-43 176-29 220 2q128-70 218-24 96-55 177-6c37-52 102-62 129-56l74-7v147H-20Z"/>
+</svg>
