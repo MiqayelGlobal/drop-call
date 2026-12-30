@@ -23,12 +23,48 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 footer p{font-size:14px;max-width:620px}footer a{font-size:17px}
 @media(max-width:730px){article{grid-template-columns:1fr;margin:12px 0}#sky{min-height:235px}#track{height:118px}#jet{max-width:105px}#result{min-height:0}h1{margin:6px 0}main{width:min(94vw,530px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+#switch{font:700 15px "Segoe UI",Arial,sans-serif;color:#8cf2ff;background:#103352;padding:10px 14px;letter-spacing:0}
+#switch:hover{background:#215573}
+#marks{display:flex;gap:4px;margin:16px 0}
+#marks i{flex:1;text-align:center;background:#213959;color:#b6cae5;border-radius:5px;font:700 15px/30px Consolas,monospace;transition:background .2s,color .2s}
+#marks .landed{color:#0b2235;background:#d4ff54}
+#marks .missed{color:#291504;background:#ffac7b}
+#marks .now{color:#07142a;background:#79e6ff}
+#handoff{width:100%;font-size:17px;background:#d4ff54;box-shadow:0 4px 0 #729d22}
+#handoff:hover{background:#ebffa9}
+#track button:disabled{cursor:default;transform:none;opacity:1;background:#b5c9e1}
+#track button.correct{background:#d4ff54;box-shadow:0 5px 0 #73993a}
+#track button.wrong{background:#ffac7b;box-shadow:0 5px 0 #985130}
+.relay #wind{display:flex;align-items:center;gap:5px;justify-content:center;margin:10px 0 18px}
+.relay #wind span{padding:4px 6px;font-size:clamp(18px,2.6vw,35px)}
+.relay #wind b{padding-right:7px}
+.relay h1{line-height:1;font-size:clamp(32px,4vw,48px);margin:12px 0}
+.relay #result{margin-top:12px;min-height:162px;padding-top:10px}
+.relay #explain{font-size:16px}
+.relay #track{height:clamp(130px,17vw,180px)}
+.relay #jet{max-width:160px}
+@media(max-width:730px){
+ .relay #sky{min-height:215px;padding:12px 15px 18px}
+ .relay #jet{max-width:100px}
+ .relay #track{height:114px}
+ .relay h1{font-size:30px;margin:7px 0}
+ .relay #result{min-height:0}
+ .relay #wind{margin:5px 0 10px}
+ .relay #wind span{font-size:clamp(18px,5vw,24px)}
+ .relay #marks{margin:10px 0 4px}
+ .relay p{margin:7px 0;font-size:15px}
+ .relay #score{font-size:24px}
+ .relay section{padding:14px}
+ .relay header{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:hover,a:hover,button:active{transform:none!important}}
 </style>
 <main>
-<header>DROP CALL <small>REPLAY / 13425</small></header>
+<header>DROP CALL <a id="switch" href="replay.html#relay">Pass the jet →</a></header>
 <article>
 <section id="sky" aria-label="Change the landing">
-<div><small>DROP 04 / 10 &nbsp; • &nbsp; DOUBLE</small>
+<div><small id="flight">DROP 04 / 10 &nbsp; • &nbsp; DOUBLE</small>
 <div id="wind" aria-label="Start on pad one, then right, right, right">1 &nbsp; <span>→</span> <span>→</span> <span>→</span></div></div>
 <div id="track"><img id="jet" src="jet.svg" alt="">
 <button data-pad="1" aria-label="Land on pad 1">1</button>
@@ -36,15 +72,16 @@ footer p{font-size:14px;max-width:620px}footer a{font-size:17px}
 <button data-pad="3" aria-label="Land on pad 3">3</button>
 </div></section>
 <section>
-<small>FINAL SCORE &nbsp; 2,325 vs 2,750</small>
-<h1>One miss.<br><b>Can you win it?</b></h1>
-<p>Start at pad 1. Move right for each arrow. After pad 3, wrap to pad 1.</p>
+<small id="record">FINAL SCORE &nbsp; 2,325 vs 2,750</small>
+<h1 id="headline">One miss.<br><b>Can you win it?</b></h1>
+<p id="rule">Start at pad 1. Move right for each arrow. After pad 3, wrap to pad 1.</p>
+<div id="marks" hidden role="img"></div>
 <div id="result" aria-live="polite" aria-atomic="true">
 <div id="instruction">Player 1 picked pad 2 and lost by 425. Pick a pad to replay that turn with the same double.</div>
-<div id="projection" hidden><strong id="score"></strong> vs 2,750 <div id="summary"></div><p id="explain"></p></div>
+<div id="projection" hidden><strong id="score"></strong> vs 2,750 <div id="summary"></div><p id="explain"></p></div><button id="handoff" hidden>Next fan →</button>
 </div></section>
 </article>
-<footer><p>From the scripted demo at 1:40. The game engine rescores all ten drops, keeping every other call fixed. The original match stays on record.</p>
+<footer><p id="footnote">From the scripted demo at 1:40. The game engine rescores all ten drops, keeping every other call fixed. The original match stays on record.</p>
 <a href="./?booth=1">Play the full minute →</a></footer>
 </main>
 <script src="engine.js"></script><script src="replay.js"></script>
