@@ -1,5 +1,9 @@
 # Drop Call
 
+[Replay the 425-point loss](https://miqayelglobal.github.io/drop-call/replay.html) · [Play the full minute](https://miqayelglobal.github.io/drop-call/?booth=1)
+
+Player 1 finished 425 points behind. Can one landing change the winner? Pick a pad in the [interactive replay](replay.html) from the scripted demo at 1:40. The original engine scores all ten drops again. Player 2 keeps the original 2,750 points. [Check every award](replay.test.cjs).
+
 Open [the game](index.html) or [Night Cup](cup.html) directly in a current browser. Keep all files together. No install, account, network, camera or microphone needed.
 
 ## Try the booth
@@ -10,6 +14,21 @@ Open [the game](index.html) or [Night Cup](cup.html) directly in a current brows
 4. Return to the booth and open the streak board. The line for new-start practice counts completed attempts separately. It cannot measure unique fans or learning. Reload to clear local counts.
 
 The booth also supports a new game after the handoff, a replay of the original call and a separate eight-player bracket. See [the gameplay guide](GAMEPLAY.md) and [PyCharm inspection evidence](AI_SHOWCASE.md).
+
+## Run a two-person booth check
+
+Ask two willing first-time players to try one turn each. Start with a fresh [booth window](index.html?booth=1). Keep automated checks and staff rehearsals in a different window.
+
+1. Let the first player try a solo run without coaching. At the result screen, choose **Next fan**. If no miss qualifies, record that no challenge appeared.
+2. Let the second player try the missed landing. If **Same wind, new start** appears, let them try that too. Record only whether each player needed help. Skip any question they prefer to leave unanswered.
+3. Open **Booth stats → Save counts** before reloading. The browser downloads one cumulative JSON file. Keep only the last snapshot per session to prevent double counting. The file contains counts without names, times, answers, scores or device identifiers. No upload occurs.
+4. Read the file locally with Python 3.12. In PowerShell, use the following from the project root, adjusting the path if needed.
+
+```powershell
+Get-Content -Raw "$HOME/Downloads/drop-call-counts.json" | python -B Booth/playtest.py
+```
+
+Fresh runs include at least one active seat. Replays stay off the pilot leaderboard. Crowd counts include repeat challenges and unanswered offers. The report separates how many offers got a response from how often those responses were right. A person can play several times. These totals alone cannot establish audience size, learning or equal difficulty.
 
 ## Verify the game
 
