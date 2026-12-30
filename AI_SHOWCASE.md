@@ -1,4 +1,35 @@
-# The course selector that passed its tests and still needed a fix
+# Would you save the biggest miss?
+
+[Play One Save](https://miqayelglobal.github.io/drop-call/rescue.html). In the opening case, a pilot has 1,325 points against 1,600. Three landings went wrong. Repairing drop 4 adds just 175 on that turn, but preserves 125 more on later landings. The final score is 1,625. The higher immediate award on drop 8 leaves the pilot at 1,575.
+
+## How the game gets its puzzles
+
+Codex helped implement a [Python puzzle generator](Booth/rescue.py) and the browser game. The generator asks the game's JavaScript engine for cargo sequences, then uses its own scorer to find matches with three misses and a single winning correction. The largest immediate award must lose. Four answers fall in each position. All twelve scenarios ship in [rescue.js](rescue.js).
+
+PyCharm Community 2025.2.6.5 inspected the actual generator with the [Booth inspection profile](Booth/Inspection/Booth.xml). I checked what that inspection could detect with two deliberately changed copies. Neither change is in the game.
+
+| Isolated input | PyCharm result | Why it matters |
+| --- | --- | --- |
+| Release generator | No issue file for rescue.py | The shipped engine also confirmed all 12 puzzles. |
+| Remove the rank argument from find(cargo, rank) | PyArgumentListInspection, line 54, “Parameter 'rank' unfilled” | A call cannot run as written. |
+| Change the streak cap from three to two | No issue file for short_streak.py | The generator still produced 12 cases. The engine rejected the first case. |
+
+On the last control, course 780002 called drop 2 a winner. The game scored it at 1,625 against 1,650. The other two attempts earned 1,550 and 1,375. **None of the three choices could win.** This is why each release checks the generator against the exact engine players use.
+
+### Reproduce the checks
+
+Run these from the repository root with Python 3.12 and Node. The second command plays both pilots, then tries all three repairs for each match.
+
+```sh
+python -B Booth/rescue.py
+node --test rescue.test.cjs
+```
+
+For the inspection, use the isolated Python project procedure below, with rescue.py as the single source file. Inspect each control in its own project. The initial unscoped run took too long indexing packages. The isolated run used a Python 3.12 virtual environment without additional packages. PyCharm logged package refresh and background task warnings. We verified the filename in each inspection log before interpreting the results.
+
+To reproduce the scoring control, put copies of engine.js, rescue.test.cjs and Booth/rescue.py into a new empty directory with the same structure. In that copy only, replace `min(streak, 3)` with `min(streak, 2)`. Run both commands. The first generates a new pack in the empty copy. The second must fail.
+
+## The course selector that passed its tests and still needed a fix
 
 Drop Call runs in the browser. The harder question was outside it. Would two pairs in the same tournament have the same chance to post a top score?
 
