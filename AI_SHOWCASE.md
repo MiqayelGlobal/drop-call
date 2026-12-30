@@ -1,3 +1,33 @@
+# Can the trailing pilot still win?
+
+[Step through a sample duel](https://miqayelglobal.github.io/drop-call/crowd.html). After three drops the second pilot trails 1,050 to 150. The board says two good calls could be enough if the leader stops scoring. Step forward until even a perfect finish cannot catch the leader.
+
+For a live match open **Live board** from [the main game](https://miqayelglobal.github.io/drop-call/). Move the new window to a second display, return focus to the game, keep both visible and choose two players. This works within one browser profile on HTTPS or localhost. No account, remote feed or login. Fixed courses and tournament tie breakers are excluded. The viewer receives only settled totals, best finishes, minimum hits and match status. Stale results disappear after a lost connection.
+
+## How we verified the comeback
+
+The [browser](crowd.js) considers a miss, a hit, or a doubled hit on each remaining drop. For every possible number of hits it keeps the highest attainable score, accounting for streaks and remaining doubles. Spending a double on a miss cannot improve the best score. A tie is possible if the trailing pilot can just equal the current lead. A smaller maximum guarantees the win even if the leader earns nothing else.
+
+[Python](Booth/ceiling.py) uses a different method. For each hit pattern it scores the landings in order, then doubles the highest earned awards. The [unittest suite](Booth/test_ceiling.py) independently regenerates the cargo order and checks every course, suffix, capped streak and remaining double count exactly once. These include synthetic boundaries that ordinary play might never reach.
+
+- 49 course codes × 11 suffixes × 4 streak levels × 4 double counts = 8,624 states.
+- 1,604,848 hit patterns produced 51,744 score limits. All agreed with the browser algorithm.
+- Reducing one two-hit maximum on course 10407 from 500 to 475 in memory triggered a failure. Disabling the validator for a separate unit test also caused the audit to fail as required.
+
+### Where JetBrains changed the work
+
+PyCharm Community 2025.2.6.5 inspected the audit and a separate control with a missing argument. Its argument inspection flagged the missing doubles parameter at line 51 in the control only. The edit was never shipped.
+
+We ran PyCharm's bundled unittest and coverage runners from the command line. The first five tests covered only 78.26% of lines in `Booth/ceiling.py`. They exercised the scorer but skipped the actual command and its deliberate error check. We changed the test to execute the command and added a sixth test for a disabled validator. All six passed, with 46 of 46 executable lines and all branches covered in that one Python file. Coverage measures execution. The independent score comparison is the correctness check.
+
+To repeat, open this repo as a PyCharm project with Python 3.12 and Node on PATH. Run `BoardAudit` in `Booth/test_ceiling.py` with coverage, working directory at the repository root and branch coverage enabled. Or use these commands from the root.
+
+```sh
+python -B -m unittest Booth.test_ceiling
+python -B Booth/ceiling.py
+node --test crowd.test.cjs
+```
+
 # Would you save the biggest miss?
 
 [Play One Save](https://miqayelglobal.github.io/drop-call/rescue.html). In the opening case, a pilot has 1,325 points against 1,600. Three landings went wrong. Repairing drop 4 adds just 175 on that turn, but preserves 125 more on later landings. The final score is 1,625. The higher immediate award on drop 8 leaves the pilot at 1,575.
