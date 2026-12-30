@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drop Call • Replay drop 4</title>
+<link rel="icon" href="jet.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7fbff;background:#050e23;font:17px/1.45 "Segoe UI",Arial,sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(1050px,94vw);padding:20px 0}header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+header{font:bold italic 23px Impact,"Arial Black",sans-serif;letter-spacing:.06em}small{font:700 13px Consolas,monospace;color:#76e9ff;letter-spacing:.065em}
+article{display:grid;grid-template-columns:1.3fr 1fr;margin:22px 0;background:#102344;border-radius:24px;overflow:hidden}
+section{padding:clamp(18px,3vw,36px)}
+h1{font:italic 400 clamp(32px,4.2vw,56px)/1 Impact,"Arial Black",sans-serif;letter-spacing:.01em;margin:16px 0;text-transform:uppercase}
+h1 b{font-weight:inherit}b,strong{color:#d4ff54}p{color:#c8d9ed;margin:12px 0}#sky{display:flex;flex-direction:column;text-align:center;justify-content:space-between;background:linear-gradient(#040e25bb,transparent 63%,#031630d9),url(scenery.svg) center/cover;min-height:325px}
+#track{position:relative;height:clamp(115px,16vw,160px);display:flex;align-items:end;gap:6px}#jet{position:absolute;width:28%;height:auto;left:16.6667%;top:0;transform:translateX(-50%);transition:left .35s ease}
+button,a{cursor:pointer;text-decoration:none;font:800 20px "Segoe UI",sans-serif;transition:background .18s,transform .18s;color:#081836;background:#d4ff54;border:0;border-radius:12px;padding:12px 17px}
+button{flex:1;background:#e7f6ff;box-shadow:0 5px 0 #5583b3;font-size:24px}
+button[aria-pressed=true]{background:#d4ff54;box-shadow:0 5px 0 #69983f}
+button:hover:not([aria-pressed=true]),a:hover{background:#81edff;transform:translateY(-2px)}button:active,a:active{transform:translateY(2px)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#wind{font:900 clamp(26px,3vw,39px) Arial,sans-serif;margin:4px 0 24px}#wind span{background:#effaff;color:#081836;border-radius:10px;padding:2px 9px}
+#score{font-size:28px}#summary{font-weight:bold}#result{min-height:182px;margin-top:16px;padding-top:16px;border-top:1px solid #37557c}
+footer p{font-size:14px;max-width:620px}footer a{font-size:17px}
+@media(max-width:730px){article{grid-template-columns:1fr;margin:12px 0}#sky{min-height:235px}#track{height:118px}#jet{max-width:105px}#result{min-height:0}h1{margin:6px 0}main{width:min(94vw,530px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header>DROP CALL <small>REPLAY / 13425</small></header>
+<article>
+<section id="sky" aria-label="Change the landing">
+<div><small>DROP 04 / 10 &nbsp; • &nbsp; DOUBLE</small>
+<div id="wind" aria-label="Start on pad one, then right, right, right">1 &nbsp; <span>→</span> <span>→</span> <span>→</span></div></div>
+<div id="track"><img id="jet" src="jet.svg" alt="">
+<button data-pad="1" aria-label="Land on pad 1">1</button>
+<button data-pad="2" aria-label="Land on pad 2">2</button>
+<button data-pad="3" aria-label="Land on pad 3">3</button>
+</div></section>
+<section>
+<small>FINAL SCORE &nbsp; 2,325 vs 2,750</small>
+<h1>One miss.<br><b>Can you win it?</b></h1>
+<p>Start at pad 1. Move right for each arrow. After pad 3, wrap to pad 1.</p>
+<div id="result" aria-live="polite" aria-atomic="true">
+<div id="instruction">Player 1 picked pad 2 and lost by 425. Pick a pad to replay that turn with the same double.</div>
+<div id="projection" hidden><strong id="score"></strong> vs 2,750 <div id="summary"></div><p id="explain"></p></div>
+</div></section>
+</article>
+<footer><p>From the scripted demo at 1:40. The game engine rescores all ten drops, keeping every other call fixed. The original match stays on record.</p>
+<a href="./?booth=1">Play the full minute →</a></footer>
+</main>
+<script src="engine.js"></script><script src="replay.js"></script>
+</html>
