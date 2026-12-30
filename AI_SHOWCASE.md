@@ -45,7 +45,41 @@ The same principle carries into casual play. After a miss, a spectator can try t
 To repeat the score check, use Python 3.12 and Node.js from the project root.
 
 ```sh
-python -B Preparation/Booth/championship.py 04-cloud9
+python -B Booth/championship.py . --out Booth
 ```
 
-To check the types, import the linked profile into a Python 3.12 project containing the same generator and inspect that file. The [evidence notes](README.md) list what was tested and what remains unmeasured.
+## Would a broken booth report still pass?
+
+Suppose three missed landings reach the next fan. Two get an answer. One lands. Is the success rate one in two or one in three? Both are useful, but they answer different questions.
+
+The new [booth report](Booth/playtest.py) keeps *answered out of shown* separate from *correct out of answered*. The browser exports counts only. The Python reader rejects impossible totals, unknown fields and even a Boolean masquerading as a count. The [cross-language tests](booth-report.test.cjs) feed browser-format snapshots to the reader and check rejected inputs. The numbers above are an example.
+
+An empty inspection report once looked promising until we checked the log. PyCharm had analyzed a file called `.home` and missed both scripts. We isolated a Python 3.12 environment and scoped the inspection to the source folder.
+
+To test the check itself, we deliberately changed `fraction(recovered, drills)` to `fraction(recovered)` in a temporary copy. PyCharm Community 2025.2.6.5 (PC-252.28539.186) returned this diagnostic.
+
+```text
+PyArgumentListInspection.xml
+playtest.py, line 26
+Parameter 'total' unfilled
+```
+
+This was a controlled test. The released code already had both arguments. On the unchanged files, PyCharm named both scripts and produced only inspection metadata. A background task title warning remained on standard error.
+
+```text
+Inspecting with the 'Booth' profile
+Analyzing code in …\source\playtest.py
+Analyzing code in …\source\championship.py
+Done.
+```
+
+To reproduce, create a Python 3.12 project with a `source` directory. Copy both scripts from `Booth` there. With the IDE closed, use the JetBrains inspection launcher with absolute paths. The following PowerShell example assumes you set the launcher path, project path and an empty result directory in the indicated variables.
+
+```powershell
+$profile = (Resolve-Path Booth/Inspection/Booth.xml).Path
+& $launcher $project $profile $results -v2 -d "$project/source"
+```
+
+Use PyCharm's `bin/inspect.bat` for the launcher. Repeat with the single argument removed in the copy and a new empty result directory. Check that both filenames appear on each run. The SHA-256 of the checked `playtest.py` with LF endings was `b07f547f69f1e4cb3dbbead5775f4be3c7e9367641e7f0619a4c15f1e2b0846f`.
+
+PyCharm checked the Python tools. The browser game has its own Node.js tests. Neither type of test measures how real visitors play. The [booth protocol](README.md#run-a-two-person-booth-check) explains how to observe that locally.
