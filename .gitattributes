@@ -1,0 +1,5 @@
+# The tournament verifier checks the exact engine SHA and report bytes on all OSes.
+engine.js text eol=lf
+Booth/cup-seeds.js text eol=lf
+Booth/cup-proof.json text eol=lf
+Booth/playtest.py text eol=lf
