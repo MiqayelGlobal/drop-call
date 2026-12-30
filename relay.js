@@ -145,5 +145,11 @@
         if (offset !== 1 && offset !== 2) throw new RangeError("Choose a different pad");
         return Object.freeze({start:(route.start + offset) % 3, wind:Object.freeze([...route.wind])});
     }
-    return {shiftDrill, pickChallenge, challengeLine, relayEnabled, canTeach, countdown, crowdBoard, ceiling, podium};
+    // Allowlist only counts. Scores, seeds, times and individual calls stay out.
+    function boothReport(flights, crowd, drills, recovered) {
+        const {runs, entries} = flights.read();
+        const {shown, answered, hits} = crowd.read();
+        return {format:"drop-call/1", runs, seats:entries, shown, answered, hits, drills, recovered};
+    }
+    return {boothReport, shiftDrill, pickChallenge, challengeLine, relayEnabled, canTeach, countdown, crowdBoard, ceiling, podium};
 });
