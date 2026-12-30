@@ -156,6 +156,8 @@
         $("start").innerHTML = "Start duel " + arrow;
     }
     $("sessions").prepend(cupLink);
+    const audience = openCourse && window.CrowdScreen?.connect($("sessions"));
+    const report = stage => { if (audience) audience(stage,match); };
     show("enableBooth", openCourse);
     show("crowdGuide", openCourse);
     const relayTimer = CrowdCall.countdown(window, seconds => {
@@ -660,6 +662,7 @@
         if (!challenge) remaining = [];
         offer = null;
         match = null;
+        report("waiting");
         clock = null;
         switchScreen("home");
         choosePlayers(pilots);
@@ -746,7 +749,9 @@
     function sync(now) {
         const previous = match.index;
         const was = match.phase;
+        const settled = match.history.length;
         match.advance(clock.read(now));
+        if (match.history.length !== settled && match.phase !== "over") report("playing");
         if (match.phase === "over") {
             finish();
             return false;
@@ -792,12 +797,14 @@
         nextCall();
         effect();
         clock = new Clock(performance.now());
+        report("playing");
         refresh();
         raf = requestAnimationFrame(runFrame);
     }
     function finish() {
         if (screen !== "race") return;
         cancelAnimationFrame(raf);
+        report("final");
         flights.post(match, freshFlight);
         switchScreen("result");
         const [a,b] = match.pilots;
@@ -838,6 +845,7 @@
             sync(now);
             if (screen !== "race") return;
             clock.pause(now);
+            report("paused");
             cancelAnimationFrame(raf);
         }
         dialogMode(guide);
@@ -851,6 +859,7 @@
         if (screen === "home") wakeWelcome();
         if (screen === "race" && clock.paused) {
             clock.resume(performance.now());
+            report("playing");
             raf = requestAnimationFrame(runFrame);
         }
     }
