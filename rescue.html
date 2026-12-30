@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drop Call · One save</title>
+<link rel="icon" href="jet.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050e22;color:#eff9ff;font:17px/1.45 "Segoe UI",Arial,sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(94vw,990px);padding:22px 0}header,footer,.stats,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font:italic 25px Impact,"Arial Black",sans-serif;color:#d3ff53;margin-bottom:18px}a{font:600 16px "Segoe UI",sans-serif;color:#89e6ff;text-underline-offset:5px}
+#banner{border-radius:24px 24px 0 0;background:linear-gradient(90deg,#061531 12%,#071a3ac9 55%,#071a3a69),url(scenery.svg) center 57%/cover;display:grid;grid-template-columns:2fr 1fr;align-items:center;padding:clamp(20px,3.5vw,38px)}
+h1{font:italic clamp(38px,6.7vw,77px)/1 Impact,"Arial Black",sans-serif;margin:10px 0;text-transform:uppercase}em{color:#d6ff59}img{width:85%;justify-self:center}p{margin:0}
+section{border-radius:0 0 22px 22px;background:#102442;padding:clamp(14px,3vw,29px)}small,.bar{font:bold 14px Consolas,monospace;color:#80e7ff}
+.stats{font-weight:600}.stats b{font-size:24px}.stats span{white-space:nowrap}
+#turns{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:19px 0}
+.turn{border-radius:9px;background:#173956;text-align:center;padding:8px 1px;color:#a7ebff;font-size:15px}.turn b{display:block;font-size:17px;color:white}.turn.miss{background:#493042;color:#ffb68e}.turn.saved{color:#d6ff59;background:#254c47}
+#options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button{background:#dbedff;border:0;border-radius:13px;min-height:50px;color:#081930;cursor:pointer;font:700 17px "Segoe UI",sans-serif;padding:14px 7px;transition:transform .17s,background .17s}
+button strong{display:block;font-size:23px}button small{font:600 15px "Segoe UI",sans-serif;color:inherit}
+button:enabled:hover{background:#91edff;transform:translateY(-2px)}button:enabled:active{transform:translateY(2px)}button:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled{cursor:default;background:#a8c2db;opacity:1}button.winner:disabled{background:#d6ff59}button.winner,#next{background:#d6ff59}button.wrong{background:#ffb08f}
+#read{display:grid;grid-template-columns:1fr auto;gap:15px;margin-top:19px;align-items:center}#next{padding:12px 20px}#headline{font-weight:800;font-size:20px;color:#d6ff59}#why,footer{font-size:15px;color:#c7d7ea}footer{margin-top:18px}
+@media(max-width:660px){#turns{grid-template-columns:repeat(5,1fr);margin:12px 0}.turn{padding:3px 0}.turn b{font-size:15px}#banner{grid-template-columns:1fr;padding:16px}img{display:none}button strong{font-size:17px}button,button small{font-size:14px}#read{grid-template-columns:1fr}#options{gap:6px}.stats b{font-size:18px}.stats{font-size:15px}header{font-size:22px}main{padding:12px 0}#banner p{font-size:15px}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:enabled:hover,button:enabled:active{transform:none}}
+</style>
+<main>
+<header>DROP CALL / ONE SAVE <a href="./?booth=1">Back to booth</a></header>
+<div id="banner"><div><small id="round"></small><h1>Save <em>one</em> miss.</h1>
+<p>Which landing wins the match? A hit builds a streak. Each hit in a row adds 25 to the next landing, up to 75. A miss resets it.</p></div><img alt="" src="jet.svg"></div>
+<section>
+<div class="stats"><span>Your run &nbsp;<b id="mine"></b></span><span>Beat &nbsp;<b id="theirs"></b></span></div>
+<div id="turns" aria-label="Ten drops, showing points earned"></div>
+<div id="options" role="group" aria-label="Choose a missed drop to save"></div>
+<div id="read"><div aria-live="polite" aria-atomic="true"><p id="headline"></p><p id="why"></p></div><button id="next" hidden>Next case →</button></div>
+</section>
+<footer><span>Generated practice matches · No doubles · No booth scores recorded</span><a href="replay.html#relay">Pass the jet →</a></footer>
+</main>
+<script src="engine.js"></script><script src="rescue.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const order=[0,2,5,7,6,4,9,8,1,11,10,3];
+let pos=0,wins=0;
+const fmt=v=>v.toLocaleString('en-US');
+function turn(){
+ const [seed,miss,other]=rescues[order[pos]];
+ function play(fix){
+   const m=new DropCall.Match(seed,2);
+   m.course.forEach((r,i)=>{
+     const pad=DropCall.trace(r).at(-1);
+     m.call(0,(pad+Number(miss.includes(i)&&fix!==i))%3,DropCall.ROUND*i);
+     m.call(1,(pad+Number(other.includes(i)))%3,DropCall.ROUND*i);
+   });
+   m.advance(DropCall.DURATION);
+   return m;
+ }
+ const original=play(-1),base=original.pilots[0].score,opponent=original.pilots[1].score;
+ const trials=miss.map(i=>{
+   const m=play(i),score=m.pilots[0].score,direct=m.history[i].calls[0].points;
+   return {i,m,score,direct,later:score-base-direct};
+ });
+ const best=trials.find(x=>x.score>opponent);
+ function draw(m,k){
+   $('turns').replaceChildren(...m.history.map((h,i)=>{
+     const el=document.createElement('div'),b=document.createElement('b');
+     el.className='turn'+(i===k?' saved':h.calls[0].hit?'':' miss');
+     el.textContent='#'+(i+1);
+     b.textContent=h.calls[0].hit?'+'+h.calls[0].points:'Miss';
+     el.append(b);return el;
+   }));
+ }
+ $('round').textContent='CASE '+(pos+1)+' OF 12   /   '+wins+' WON';
+ $('mine').textContent=fmt(base);$('theirs').textContent=fmt(opponent);
+ $('headline').textContent='One choice. No timer.';
+ $('why').textContent='The buttons show points on that landing alone. Look ahead to the next miss.';
+ $('next').hidden=true;draw(original,-1);
+ let locked=false;
+ const options=trials.map(x=>{
+   const btn=document.createElement('button'),label=document.createElement('strong'),value=document.createElement('small');
+   label.textContent='Drop '+(x.i+1);value.textContent='+'+x.direct+' now';
+   btn.append(label,value);
+   btn.onclick=()=>{
+     if(locked)return;locked=true;
+     const won=x===best;
+     if(won)wins++;
+     trials.forEach((r,n)=>{
+       const button=options[n];
+       button.disabled=true;
+       button.className=r===best?'winner':r===x?'wrong':'';
+       button.lastChild.textContent=fmt(r.score)+(r===best?' · Win':r===x?' · Pick':'');
+     });
+     draw(x.m,x.i);$('mine').textContent=fmt(x.score);
+     $('round').textContent='CASE '+(pos+1)+' OF 12   /   '+wins+' WON';
+     $('headline').textContent=won?'You won by '+(x.score-opponent)+'!':'You fell '+(opponent-x.score)+' short.';
+     $('why').textContent='Drop '+(best.i+1)+' wins. It adds '+best.direct+' on landing and '+best.later+' on later hits. That makes '+fmt(best.score)+'. The strip shows your choice.';
+     $('next').hidden=false;
+     $('next').textContent=pos===11?'Play again →':'Next case →';
+     $('next').focus({preventScroll:true});
+   };
+   return btn;
+ });
+ $('options').replaceChildren(...options);
+}
+$('next').onclick=()=>{
+ if($('next').hidden)return;
+ pos=(pos+1)%12;if(!pos)wins=0;turn();$('options').firstChild.focus({preventScroll:true});
+};
+turn();
+</script></html>
