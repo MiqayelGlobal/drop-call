@@ -296,6 +296,13 @@
         $("crowdBoard").scrollTop = 0;
         $("closeBoard").focus({preventScroll:true});
     });
+    $("saveCounts")?.addEventListener("click", () => {
+        const counts = CrowdCall.boothReport(flights, crowd, drills, recovered);
+        const link = document.createElement("a");
+        link.download = "drop-call-counts.json";
+        link.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(counts, null, 2));
+        link.click();
+    });
     $("closeBoard").addEventListener("click", () => $("crowdBoard").close());
     $("crowdBoard").addEventListener("close", wakeWelcome);
     function updateBooth() {
