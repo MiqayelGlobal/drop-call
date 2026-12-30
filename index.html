@@ -14,6 +14,15 @@
   <link rel="stylesheet" href="relay.css">
   <script src="relay.js" defer></script>
   <script src="game.js" defer></script>
+  <style>
+    .spectate{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+    .spectate a{display:flex;flex:1;justify-content:center;align-items:center;min-height:42px;border-radius:12px;background:#173659;color:#dcf1ff;text-decoration:none;font-size:clamp(12px,1.2vw,15px);font-weight:700;transition:transform .16s,background .16s}
+    .spectate a:last-child{background:#114352;color:#8bf4fc}
+    .spectate a:hover,.spectate a:focus-visible{color:white;background:#286294}
+    .spectate a:active{transform:translateY(2px)}
+    .spectate a:focus-visible{text-decoration:underline}
+    @media(prefers-reduced-motion:reduce){.spectate a{transition:none}.spectate a:active{transform:none}}
+  </style>
 </head>
 <body data-screen="home">
   <svg class="library" aria-hidden="true" width="0" height="0">
@@ -115,6 +124,10 @@
         <h1>CALL THE<br><em>LANDING.</em></h1>
         <p class="lead">Start at the jet. Move one pad per wind arrow. Past the edge? Wrap to the other side.</p>
         <p class="tip"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg>Save your three doubles for big calls.</p>
+        <nav class="spectate" aria-label="Untimed spectator games, open in a new tab">
+          <a href="replay.html" target="_blank" rel="noopener">Instant replay ↗</a>
+          <a href="replay.html#relay" target="_blank" rel="noopener">Pass the jet ↗</a>
+        </nav>
         </div>
         <section id="crowd" aria-label="One-shot crowd challenge" hidden>
           <p class="overline"><span class="diamond"></span><span id="crowdLabel"></span></p>
