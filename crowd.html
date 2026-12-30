@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Comeback watch · Drop Call</title>
+<link rel="icon" href="jet.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 0,#13336a,transparent 63%),#061226;color:#f7fbff;font:600 18px/1.4 system-ui,sans-serif}
+main{width:min(1150px,94%);padding:3vh 0}
+header,footer,#line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #365479}
+header a,#status,#line,small{font:800 clamp(12px,1.5vw,17px)/1.4 system-ui;letter-spacing:.1em;text-transform:uppercase}
+a{color:#94eeff;text-underline-offset:4px}
+header a{text-decoration:none;color:white;display:flex;align-items:center;gap:8px}
+#status{background:#143951;color:#94eeff;padding:7px 13px;border-radius:99px}
+h1{font-size:clamp(35px,6.1vw,85px);line-height:1.02;letter-spacing:-.06em;margin:12px 0}
+p{color:#c3d6eb;margin:0;font-size:clamp(16px,2vw,25px)}
+#rail{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0 24px}
+i{height:8px;border-radius:3px;background:#294464}
+i.on{background:#ceff60;box-shadow:0 0 14px #d6ff5944}
+#line{margin-top:24px;color:#ceff60}
+#seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin:24px 0}
+article{--tone:#d6ff59;padding:clamp(16px,3vw,32px);background:linear-gradient(135deg,#16365b,#0a203f);border:1px solid #365478;border-radius:22px;overflow:hidden}
+article+article{--tone:#8beefe}
+small,strong{display:block;color:var(--tone)}
+strong{font-size:clamp(58px,10vw,125px);font-variant-numeric:tabular-nums;line-height:1.03;letter-spacing:-.06em}
+span{font-size:clamp(15px,1.7vw,20px)}
+.bar{background:#03132b;height:12px;border-radius:9px;overflow:hidden;margin:20px 0 10px}
+b{display:block;background:var(--tone);height:100%;width:0;transition:width .35s}
+button{border:0;border-radius:13px;background:#d6ff59;color:#081932;font:800 18px system-ui;min-height:48px;padding:12px 26px;cursor:pointer}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+details{color:#b9d0e7;margin-top:20px;font-size:16px;font-weight:500;max-width:76ch}
+summary{cursor:pointer;padding:8px 0}
+[hidden]{display:none}
+@media(max-width:680px){main{width:91%}#seats{gap:10px;margin:18px 0}#rail{margin-bottom:16px}article{padding:14px 18px}.bar{margin:10px 0 6px}header{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){b{transition:none}}
+</style>
+<main>
+<header><a href="./"><img src="jet.svg" width="34" height="34" alt="">Drop Call</a><div id="status">Connecting</div></header>
+<div id="line">Comeback watch <div id="count"></div></div>
+<div id="rail" aria-hidden="true"></div>
+<section aria-live="polite" aria-atomic="true"><h1 id="call">Waiting for the game</h1><p id="note">Leave the game window open on this browser.</p></section>
+<div id="seats"></div>
+<footer><button id="step" hidden>Next drop →</button><a id="guide" href="./">Start a game → Live board ↗</a></footer>
+<details><summary>How can the board know?</summary>
+At each locked call the board checks every remaining opportunity to hit, miss or double. It keeps the best score for each number of hits, including streak bonuses. The bar shows points earned out of the pilot’s best possible finish. The comeback calculation assumes the leader scores no more. A clinch means even that best finish cannot catch the leader. This is a mathematical limit, never a prediction.<br><br>
+Open Live board from the game in the same browser and move this window onto a second screen. Return focus to the game and keep it visible. Only settled totals, limits, required hits, stage and count are sent locally. No bracket or fixed-course play.</details>
+</main>
+<script src="engine.js"></script>
+<script src="crowd.js"></script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const sample = !location.hash;
+const labels = {playing:"Live", paused:"Paused", final:"Final", waiting:"Connected"};
+const rail = el("rail"), seats = el("seats");
+for (let i=0;i<10;i++) rail.append(document.createElement("i"));
+function show(state) {
+  const {stage,done,players} = state;
+  el("status").textContent = sample ? "Sample duel" : labels[stage];
+  el("count").textContent = done + " / 10 locked";
+  [...rail.children].forEach((dot,i)=>dot.classList.toggle("on",i<done));
+  const [title,note] = CrowdScreen.verdict(state);
+  el("call").textContent = title;
+  el("note").textContent = note;
+  if (seats.childElementCount !== players.length) {
+    seats.replaceChildren();
+    for (const p of players) {
+      const card = document.createElement("article");
+      card.innerHTML = '<small></small><strong></strong><div class="bar" aria-hidden="true"><b></b></div><span></span>';
+      seats.append(card);
+    }
+  }
+  players.forEach(({score,max},i)=>{
+    const card = seats.children[i];
+    card.querySelector("small").textContent = "Pilot " + (i+1);
+    card.querySelector("strong").textContent = score.toLocaleString("en-US");
+    card.querySelector("span").textContent = done===10 ? "Final points" : "Best possible  " + max.toLocaleString("en-US");
+    card.querySelector("b").style.width = (max ? score/max*100 : 0) + "%";
+  });
+}
+if (sample) {
+  const {Match,trace,ROUND,WINDOW} = DropCall;
+  let m;
+  const step = el("step");
+  function advance() {
+    if (!m || m.history.length === 10) m = new Match(10407,2);
+    const i=m.history.length, time=i*ROUND, pad=trace(m.course[i]).at(-1);
+    m.call(0,pad,time);
+    if (i<3) m.toggle(0,time);
+    if (i%3===0) m.call(1,pad,time);
+    m.advance(time+WINDOW);
+    step.textContent = i===9 ? "Run sample again" : "Next drop →";
+    show(CrowdScreen.snapshot("playing",m));
+  }
+  step.hidden=false;
+  step.onclick=advance;
+  advance(); advance(); advance();
+} else {
+  el("guide").href="crowd.html";
+  el("guide").textContent="Try a sample duel →";
+  function offline() {
+    show(CrowdScreen.snapshot("waiting"));
+    el("status").textContent="Offline";
+    el("count").textContent="";
+    el("call").textContent="Game disconnected";
+    el("note").textContent="Return to the original game and open Live board again.";
+  }
+  if (window.BroadcastChannel && /^#[a-f0-9-]{36}$/.test(location.hash)) {
+    const feed=new BroadcastChannel("drop-call/"+location.hash.slice(1));
+    let timeout=setTimeout(offline,7500);
+    feed.onmessage=({data})=>{
+      if (data?.stage==="gone") { clearTimeout(timeout); offline(); return; }
+      if (!Object.hasOwn(labels,data?.stage) || !Array.isArray(data.players) || data.players.length>2) return;
+      clearTimeout(timeout);
+      show(data);
+      timeout=setTimeout(offline,7500);
+    };
+    const watch=()=>feed.postMessage("watch");
+    addEventListener("pageshow",watch);
+    watch();
+  } else offline();
+}
+</script>
+</html>
