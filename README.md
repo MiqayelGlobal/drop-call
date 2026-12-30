@@ -30,6 +30,25 @@ Get-Content -Raw "$HOME/Downloads/drop-call-counts.json" | python -B Booth/playt
 
 Fresh runs include at least one active seat. Replays stay off the pilot leaderboard. Crowd counts include repeat challenges and unanswered offers. The report separates how many offers got a response from how often those responses were right. A person can play several times. These totals alone cannot establish audience size, learning or equal difficulty.
 
+## Pass the jet
+
+[Play the ten-turn relay](https://miqayelglobal.github.io/drop-call/replay.html#relay). Take one turn, then pass the controls. Each call replaces the filmed choice for that drop. The score projects what happens if every remaining choice stays the same. It includes the effect of your streak on later drops. Only the last turn settles the result.
+
+From the welcome screen, **Instant replay** and **Pass the jet** open separately so the booth keeps its local counts. The relay does not write to the booth stats. Its test covers all 1,024 hit and miss histories for the filmed course.
+
+## Repeat the browser checks
+
+The optional [browser script](Booth/soak.cjs) uses Node.js and Playwright. In a disposable checkout with Node installed, run the following commands.
+
+```sh
+npm install --no-save --no-package-lock playwright@1.65.1
+npx playwright install chromium
+node Booth/soak.cjs
+node Booth/soak.cjs --published --normal-speed
+```
+
+The first run plays 32 accelerated two-player matches without reloading. Half pass the controls by button and half wait for the booth timer. The second plays one match on the public site in real time. In each match, the script deliberately misses one landing. It derives the target pads from the generated winds and calculates awards independently of the match scorer. It checks both scores, the projected rescue, the unchanged official result and the final anonymous download. These scripted checks do not measure visitor behavior.
+
 ## Verify the game
 
 Run these commands from the project root with Node 24 and Python 3.12. The game itself requires neither.
