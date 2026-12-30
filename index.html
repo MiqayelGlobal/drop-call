@@ -202,7 +202,10 @@
       <p id="responseTime"></p>
       <p id="shiftTally" hidden></p>
       <p class="boardRule">Counts Crowd Calls opened in booth mode, including repeat plays. No names collected. Reload to clear.</p>
-      <button id="closeBoard" class="primary">Back to play</button>
+      <div class="boardActions">
+        <button id="closeBoard" class="primary">Back to play</button>
+        <button id="saveCounts" type="button" title="Download anonymous totals to this device as JSON">Save counts</button>
+      </div>
     </div>
   </dialog>
   <dialog id="recorder" aria-labelledby="recTitle">
