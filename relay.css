@@ -225,3 +225,13 @@
  #shiftOpen,#shiftPads button{transition:transform .13s ease,background .18s ease}
  #shiftOpen:active,#shiftPads button[aria-disabled=false]:active{transform:translateY(2px)}
 }
+.boardActions{display:flex;gap:10px;align-items:stretch;margin-top:auto}
+#crowdBoard .boardActions #closeBoard{width:auto;flex:1;margin:0;font-size:clamp(16px,4vw,22px);padding-inline:8px}
+#saveCounts{background:#193e61;color:var(--cyan);font:700 14px var(--mono);border-radius:14px;padding:8px 12px}
+#saveCounts:hover{background:#205275;color:white}
+@media(prefers-reduced-motion:no-preference){
+  #saveCounts{transition:background .16s,color .16s,transform .16s}
+  #saveCounts:active{transform:translateY(2px)}
+}
+@media(max-width:380px){#saveCounts{font-size:12px;padding-inline:7px}}
+@media(max-height:520px) and (orientation:landscape){#crowdBoard .dialogBody>.boardActions{grid-column:1/-1;grid-row:7;margin-top:12px}}
